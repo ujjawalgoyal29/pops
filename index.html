@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pops Pizza Purkaji — Order Online 24×7</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#e63946',
+            'primary-dark': '#c92a37',
+            amberfood: '#f59e0b',
+            dark: '#1d1d1f',
+            light: '#f8f9fa',
+            whatsapp: '#25d366',
+            'whatsapp-dark': '#1ebe5b'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="bg-light text-dark font-sans antialiased selection:bg-primary/20 selection:text-primary pb-28">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] hidden items-center gap-2 bg-dark text-white text-sm font-semibold px-5 py-3 rounded-full shadow-2xl border border-white/10 transition-all duration-300">
+    <span id="toastIcon">✅</span>
+    <span id="toastMsg">Added to cart!</span>
+  </div>
+
+  <!-- Hero Header -->
+  <header class="relative bg-dark text-white overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-80 h-80 bg-primary/25 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-amberfood/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 pt-8 pb-7 sm:py-10 text-center">
+      <!-- Custom Pops Pizza Brand SVG Logo -->
+      <div class="flex justify-center mb-5">
+        <svg viewBox="0 0 220 220" class="w-28 h-28 sm:w-32 sm:h-32 drop-shadow-2xl select-none" role="img" aria-label="Pops Pizza Purkaji Logo">
+          <defs>
+            <linearGradient id="badgeBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2a2a2e" />
+              <stop offset="55%" stop-color="#1d1d1f" />
+              <stop offset="100%" stop-color="#111113" />
+            </linearGradient>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff5a67" />
+              <stop offset="50%" stop-color="#e63946" />
+              <stop offset="100%" stop-color="#b51f2b" />
+            </linearGradient>
+            <linearGradient id="crustGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fbbf24" />
+              <stop offset="100%" stop-color="#c26b12" />
+            </linearGradient>
+            <linearGradient id="cheeseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fde047" />
+              <stop offset="100%" stop-color="#f59e0b" />
+            </linearGradient>
+          </defs>
+
+          <!-- Outer Circular Red Badge -->
+          <circle cx="110" cy="110" r="106" fill="url(#ringGrad)" />
+          <!-- Inner Dark Badge -->
+          <circle cx="110" cy="110" r="95" fill="url(#badgeBg)" />
+          <!-- Subtle Dashed Gold Accent Ring -->
+          <circle cx="110" cy="110" r="88" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 5" opacity="0.65" />
+
+          <!-- Pizza Slice Illustration -->
+          <g transform="translate(110, 82) rotate(-8)">
+            <!-- Golden Crust Arc -->
+            <path d="M -38 -20 Q 0 -38 38 -20 L 32 -8 Q 0 -24 -32 -8 Z" fill="url(#crustGrad)" stroke="#7c2d12" stroke-width="1.5" />
+            <!-- Sauce & Melted Cheese Triangle -->
+            <path d="M -32 -8 Q 0 -24 32 -8 L 0 42 Z" fill="url(#cheeseGrad)" stroke="#b45309" stroke-width="1.2" />
+            <!-- Tomato Sauce Edge Peek -->
+            <path d="M -30 -7 Q 0 -22 30 -7 L 26 -2 Q 0 -16 -26 -2 Z" fill="#e63946" opacity="0.85" />
+            <!-- Cheese Drip -->
+            <path d="M -14 14 Q -10 22 -6 14 Z" fill="#fde047" />
+            <path d="M 8 8 Q 13 18 17 8 Z" fill="#fde047" />
+            <!-- Veg Toppings: Red Paprika / Tomato Rounds -->
+            <circle cx="-11" cy="-2" r="5.5" fill="#e63946" stroke="#991b1b" stroke-width="1" />
+            <circle cx="12" cy="1" r="5" fill="#e63946" stroke="#991b1b" stroke-width="1" />
+            <circle cx="0" cy="17" r="4.5" fill="#e63946" stroke="#991b1b" stroke-width="1" />
+            <!-- Green Capsicum / Basil Leaves -->
+            <ellipse cx="1" cy="-6" rx="4.5" ry="2.2" transform="rotate(-20 1 -6)" fill="#16a34a" />
+            <ellipse cx="-6" cy="9" rx="4" ry="2" transform="rotate(28 -6 9)" fill="#22c55e" />
+            <!-- Black Olives -->
+            <circle cx="10" cy="11" r="2.6" fill="#1f2937" />
+            <circle cx="-14" cy="-8" r="2.2" fill="#1f2937" />
+            <!-- Sweet Corn Kernels -->
+            <circle cx="-2" cy="5" r="2" fill="#fef08a" />
+            <circle cx="17" cy="-6" r="1.8" fill="#fef08a" />
+          </g>
+
+          <!-- Brand Ribbon Divider -->
+          <rect x="30" y="128" width="160" height="28" rx="14" fill="#e63946" stroke="#1d1d1f" stroke-width="2" />
+          <!-- POPS PIZZA Text -->
+          <text x="110" y="147.5" text-anchor="middle" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="18.5" font-weight="900" letter-spacing="1.4">POPS PIZZA</text>
+          <!-- PURKAJI Sub-label -->
+          <text x="110" y="172" text-anchor="middle" fill="#fbbf24" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="800" letter-spacing="3.5">PURKAJI</text>
+          <!-- Tiny Bottom Decorative Stars -->
+          <circle cx="72" cy="168.5" r="1.8" fill="#ffffff" opacity="0.6" />
+          <circle cx="148" cy="168.5" r="1.8" fill="#ffffff" opacity="0.6" />
+        </svg>
+      </div>
+
+      <!-- Top Badges -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
+        <span class="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold px-3.5 py-1.5 rounded-full">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-whatsapp opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-whatsapp"></span>
+          </span>
+          Open 24 Hours
+        </span>
+        <span class="inline-flex items-center gap-1.5 bg-amberfood/15 border border-amberfood/35 text-amber-300 text-xs font-semibold px-3.5 py-1.5 rounded-full">
+          🌱 No Onion & No Garlic Pizza & Burger Available
+        </span>
+      </div>
+
+      <!-- Brand Title -->
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight flex items-center justify-center gap-2.5">
+        <span aria-hidden="true">🍕</span>
+        <span>Pops Pizza <span class="text-primary">Purkaji</span></span>
+      </h1>
+      <p class="mt-2.5 text-sm sm:text-base text-gray-300 max-w-xl mx-auto">
+        Freshly baked Veg Pizzas, Burgers, Sandwiches, Pasta, Wraps, Fries, Shakes & Party Combos — served hot 24×7!
+      </p>
+      <p class="mt-2 text-xs sm:text-sm text-gray-400 flex items-center justify-center gap-1.5">
+        <svg class="w-4 h-4 text-primary shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z" />
+          <circle cx="12" cy="11" r="2" />
+        </svg>
+        <span>MR5V+5C2, Purkaji, Uttar Pradesh 251327, India</span>
+      </p>
+
+      <!-- Quick Action Buttons -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+        <a href="https://wa.me/917982432352?text=Hi%20Pops%20Pizza%20Purkaji%2C%20I%20want%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 bg-whatsapp hover:bg-whatsapp-dark text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-md transition-all active:scale-95">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.25-1.64a11.94 11.94 0 005.81 1.48h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.24-6.2-3.51-8.4z"/>
+          </svg>
+          WhatsApp Order
+        </a>
+        <a href="tel:+917982432352"
+           class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-md transition-all active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2.28a1 1 0 01.95.68l1.2 3.6a1 1 0 01-.23 1.02l-1.5 1.5a16 16 0 006.6 6.6l1.5-1.5a1 1 0 011.02-.23l3.6 1.2a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+          </svg>
+          Call +91 79824 32352
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&query=MR5V%2B5C2+Purkaji+Uttar+Pradesh+251327" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/15 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-all active:scale-95">
+          <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+          </svg>
+          Google Maps
+        </a>
+        <a href="https://www.instagram.com/tusarchoudhary/" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-md transition-all active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+          </svg>
+          @tusarchoudhary
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Search & Category Filter Bar -->
+  <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 space-y-2.5">
+      <div class="relative">
+        <svg class="w-5 h-5 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input id="searchInput" type="text" placeholder="Search pizza, burger, kulhad pizza, combo, pasta, shake..."
+               class="w-full pl-11 pr-10 py-2.5 bg-light border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all" />
+        <button id="clearSearchBtn" type="button" aria-label="Clear search"
+                class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-dark p-1">
+          ✕
+        </button>
+      </div>
+
+      <!-- Horizontal Category Pills -->
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 py-6 sm:py-8">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+      <div>
+        <h2 id="menuHeading" class="text-xl sm:text-2xl font-extrabold text-dark">Full Menu</h2>
+        <p id="itemCount" class="text-xs sm:text-sm text-gray-500 mt-0.5">Loading menu items...</p>
+      </div>
+      <div class="flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+        100% Pure Veg
+      </div>
+    </div>
+
+    <!-- Menu Grid -->
+    <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden text-center py-14 bg-white rounded-2xl border border-dashed border-gray-300">
+      <div class="text-4xl mb-2">🔍</div>
+      <h3 class="text-lg font-bold text-dark">No matching dishes found</h3>
+      <p class="text-sm text-gray-500 mt-1">Try another search term or view all categories.</p>
+      <button id="resetFiltersBtn" type="button" class="mt-4 bg-primary text-white text-sm font-semibold px-4 py-2 rounded-xl hover:bg-primary-dark transition">
+        Show Full Menu
+      </button>
+    </div>
+
+    <!-- Location & Contact Section -->
+    <section id="location" class="mt-12 bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+      <div class="grid grid-cols-1 md:grid-cols-2">
+        <div class="p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Visit or Order</span>
+            <h2 class="text-2xl font-bold text-dark mt-1">Location & Contact</h2>
+            <p class="text-sm text-gray-500 mt-2">
+              Open 24 hours in Purkaji. Also serving <strong>No Onion & No Garlic</strong> Pizza & Burger on request!
+            </p>
+
+            <div class="mt-6 space-y-4 text-sm">
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/>
+                    <circle cx="12" cy="11" r="2"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-semibold text-dark">Address</div>
+                  <div class="text-gray-600">MR5V+5C2, Purkaji, Uttar Pradesh 251327, India</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-semibold text-dark">Opening Hours</div>
+                  <div class="text-emerald-600 font-semibold">Open 24 Hours (All Days)</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2.28a1 1 0 01.95.68l1.2 3.6a1 1 0 01-.23 1.02l-1.5 1.5a16 16 0 006.6 6.6l1.5-1.5a1 1 0 011.02-.23l3.6 1.2a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-semibold text-dark">Phone / WhatsApp</div>
+                  <a href="tel:+917982432352" class="text-primary font-semibold hover:underline">+91 79824 32352</a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                    <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-semibold text-dark">Shop Instagram</div>
+                  <a href="https://www.instagram.com/tusarchoudhary/" target="_blank" rel="noopener noreferrer" class="text-pink-600 font-semibold hover:underline">@tusarchoudhary</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap gap-2.5">
+            <a href="https://www.google.com/maps/search/?api=1&query=MR5V%2B5C2+Purkaji+Uttar+Pradesh+251327" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 bg-dark hover:bg-black text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition">
+              Open in Google Maps →
+            </a>
+            <a href="https://wa.me/917982432352?text=Hi%20Pops%20Pizza%20Purkaji%2C%20I%20want%20to%20order." target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 bg-whatsapp hover:bg-whatsapp-dark text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition">
+              WhatsApp Us
+            </a>
+          </div>
+        </div>
+
+        <div class="min-h-[280px] md:min-h-full bg-gray-100">
+          <iframe
+            title="Pops Pizza Purkaji Location Map"
+            class="w-full h-full min-h-[280px] border-0"
+            loading="lazy"
+            allowfullscreen
+            src="https://maps.google.com/maps?q=MR5V%2B5C2,+Purkaji,+Uttar+Pradesh+251327&output=embed">
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean, Non-Overlapping Footer Credit -->
+  <footer class="bg-dark text-gray-300 border-t border-white/10 mt-12 py-8 px-4">
+    <div class="max-w-6xl mx-auto text-center space-y-3">
+      <p class="text-sm sm:text-base font-bold text-white tracking-wide">
+        Crafted by <span class="text-whatsapp">DigiCraft</span>
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-xs sm:text-sm">
+        <a href="tel:+919258890551" class="inline-flex items-center gap-1.5 text-gray-200 hover:text-whatsapp font-medium transition">
+          <svg class="w-4 h-4 text-whatsapp shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2.28a1 1 0 01.95.68l1.2 3.6a1 1 0 01-.23 1.02l-1.5 1.5a16 16 0 006.6 6.6l1.5-1.5a1 1 0 011.02-.23l3.6 1.2a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+          </svg>
+          <span>+91 9258890551</span>
+        </a>
+        <span class="hidden sm:inline text-gray-600">|</span>
+        <a href="https://www.instagram.com/digicraft.0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-gray-200 hover:text-pink-400 font-medium transition">
+          <svg class="w-4 h-4 text-pink-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+          </svg>
+          <span>@digicraft.0</span>
+        </a>
+      </div>
+      <p class="text-[11px] text-gray-500 pt-1">
+        © 2026 Pops Pizza Purkaji. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Floating Bottom Cart Bar -->
+  <div id="cartBar" class="fixed bottom-3 left-0 right-0 z-40 px-3 sm:px-4 pointer-events-none">
+    <div class="max-w-3xl mx-auto pointer-events-auto">
+      <div class="bg-primary text-white rounded-2xl shadow-2xl shadow-primary/30 px-3.5 py-2.5 flex items-center justify-between gap-2.5 border border-white/15">
+        <button id="openCartBtn" type="button" class="flex items-center gap-2.5 text-left flex-1 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-lg shrink-0">
+            🛒
+          </div>
+          <div class="truncate">
+            <div id="cartCountText" class="text-[11px] font-medium text-white/90 leading-tight">0 items added</div>
+            <div id="cartTotalText" class="text-base sm:text-lg font-extrabold leading-tight">₹0</div>
+          </div>
+        </button>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="viewCartBtn" type="button"
+                  class="bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-xs sm:text-sm px-3 py-2 rounded-xl transition-all active:scale-95">
+            Cart
+          </button>
+          <a id="waBarLink"
+             class="bg-whatsapp hover:bg-whatsapp-dark text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow inline-flex items-center gap-1.5 transition-all active:scale-95"
+             href="https://wa.me/917982432352?text=Hi%20Pops%20Pizza%20Purkaji%2C%20I%20want%20to%20place%20an%20order."
+             target="_blank" rel="noopener noreferrer">
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+              <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.25-1.64a11.94 11.94 0 005.81 1.48h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.24-6.2-3.51-8.4z"/>
+            </svg>
+            Order
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Up Cart Drawer / Modal -->
+  <div id="cartModal" class="fixed inset-0 z-50 hidden">
+    <div id="cartBackdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+
+    <div class="absolute bottom-0 left-0 right-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[90vh] flex flex-col animate-slide-up overflow-hidden">
+      <div class="px-5 py-4 border-b border-gray-200 flex items-center justify-between bg-light">
+        <div>
+          <h3 class="text-lg font-bold text-dark">Your Cart</h3>
+          <p class="text-xs text-gray-500">Review items & order directly on WhatsApp</p>
+        </div>
+        <button id="closeCartBtn" type="button" aria-label="Close cart"
+                class="w-9 h-9 rounded-full bg-white border border-gray-200 text-gray-600 hover:text-dark flex items-center justify-center font-bold transition">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5 flex-1">
+        <div id="cartItemsContainer" class="space-y-3"></div>
+
+        <div id="orderFormSection" class="space-y-4 pt-3 border-t border-gray-200">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Order Type</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="typeDelivery"
+                      class="py-2.5 px-3 rounded-xl border-2 border-primary bg-primary/10 text-primary font-bold text-sm transition">
+                🛵 Delivery
+              </button>
+              <button type="button" id="typePickup"
+                      class="py-2.5 px-3 rounded-xl border-2 border-gray-200 bg-white text-gray-600 font-semibold text-sm transition">
+                🛍️ Pickup
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="customerName" class="block text-xs font-semibold text-gray-700 mb-1">Your Name</label>
+            <input id="customerName" type="text" placeholder="Enter your name"
+                   class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary" />
+          </div>
+
+          <div id="addressField">
+            <label for="customerAddress" class="block text-xs font-semibold text-gray-700 mb-1">Delivery Address</label>
+            <textarea id="customerAddress" rows="2" placeholder="House no., street, landmark in Purkaji"
+                      class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary resize-none"></textarea>
+          </div>
+
+          <div>
+            <label for="customerNotes" class="block text-xs font-semibold text-gray-700 mb-1">Order Notes (Optional)</label>
+            <input id="customerNotes" type="text" placeholder="e.g. No Onion No Garlic, extra cheese, spicy"
+                   class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary" />
+          </div>
+        </div>
+      </div>
+
+      <div class="p-5 border-t border-gray-200 bg-light space-y-3">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-gray-600 font-medium">Total Payable</span>
+          <span id="modalTotal" class="text-xl font-extrabold text-primary">₹0</span>
+        </div>
+        <a id="waCheckoutLink"
+           href="https://wa.me/917982432352?text=Hi%20Pops%20Pizza%20Purkaji%2C%20I%20want%20to%20place%20an%20order."
+           target="_blank" rel="noopener noreferrer"
+           class="w-full bg-whatsapp hover:bg-whatsapp-dark text-white font-bold py-3.5 px-4 rounded-xl shadow-lg flex items-center justify-center gap-2 transition active:scale-[0.98] text-sm">
+          <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.25-1.64a11.94 11.94 0 005.81 1.48h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.24-6.2-3.51-8.4z"/>
+          </svg>
+          Order on WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    (function () {
+      const imgPool = {
+        pizza1: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80',
+        pizza2: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80',
+        pizza3: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80',
+        pizza4: 'https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=600&q=80',
+        pizza5: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=600&q=80',
+        pizza6: 'https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?auto=format&fit=crop&w=600&q=80',
+        burger1: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80',
+        burger2: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80',
+        burger3: 'https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?auto=format&fit=crop&w=600&q=80',
+        sandwich: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80',
+        shakeStraw: 'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=600&q=80',
+        shakeChoc: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80',
+        coffee: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80',
+        combo: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=600&q=80',
+        pastaRed: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=600&q=80',
+        pastaWhite: 'https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=600&q=80',
+        wrap: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=600&q=80',
+        fries: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80',
+        bread: 'https://images.unsplash.com/photo-1619535860434-ba1d8fa12536?auto=format&fit=crop&w=600&q=80',
+        lava: 'https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=600&q=80'
+      };
+
+      const menuItems = [
+        // Veg Pizza — Simply Veg
+        { id: 'sv-margherita', category: 'Veg Pizza', sub: 'Simply Veg', name: 'Margherita', desc: 'Classic single cheese & rich tomato sauce.', sizes: { Small: 120, Medium: 250, Large: 400 }, img: imgPool.pizza1, icon: '🍕' },
+        { id: 'sv-cheese-onion', category: 'Veg Pizza', sub: 'Simply Veg', name: 'Cheese & Onion', desc: 'Melted mozzarella with crunchy onions.', sizes: { Small: 120, Medium: 250, Large: 400 }, img: imgPool.pizza2, icon: '🍕' },
+        { id: 'sv-cheese-corn', category: 'Veg Pizza', sub: 'Simply Veg', name: 'Cheese & Corn', desc: 'Sweet golden corn & gooey cheese.', sizes: { Small: 120, Medium: 250, Large: 400 }, img: imgPool.pizza3, icon: '🍕' },
+        { id: 'sv-cheese-tomato', category: 'Veg Pizza', sub: 'Simply Veg', name: 'Cheese & Tomato', desc: 'Juicy tomatoes with classic cheese topping.', sizes: { Small: 120, Medium: 250, Large: 400 }, img: imgPool.pizza4, icon: '🍕' },
+        { id: 'sv-cheese-capsicum', category: 'Veg Pizza', sub: 'Simply Veg', name: 'Cheese & Capsicum', desc: 'Fresh green capsicum & melted cheese.', sizes: { Small: 120, Medium: 250, Large: 400 }, img: imgPool.pizza5, icon: '🍕' },
+
+        // Veg Pizza — Veg Delight
+        { id: 'vd-double-cheese', category: 'Veg Pizza', sub: 'Veg Delight', name: 'Double Cheese Margherita', desc: 'Extra layer of mozzarella cheese.', sizes: { Small: 160, Medium: 320, Large: 470 }, img: imgPool.pizza1, icon: '🧀' },
+        { id: 'vd-garden-fresh', category: 'Veg Pizza', sub: 'Veg Delight', name: 'Garden Fresh', desc: 'Onion, capsicum, tomato & fresh veggies.', sizes: { Small: 160, Medium: 320, Large: 470 }, img: imgPool.pizza5, icon: '🍕' },
+        { id: 'vd-country-feast', category: 'Veg Pizza', sub: 'Veg Delight', name: 'Country Feast', desc: 'Onion, capsicum, tomato & sweet corn.', sizes: { Small: 160, Medium: 320, Large: 470 }, img: imgPool.pizza3, icon: '🍕' },
+        { id: 'vd-veggie-lovers', category: 'Veg Pizza', sub: 'Veg Delight', name: 'Veggie Lovers', desc: 'Loaded with fresh seasonal veggies & cheese.', sizes: { Small: 160, Medium: 320, Large: 470 }, img: imgPool.pizza4, icon: '🥦' },
+
+        // Veg Pizza — Veg Treat
+        { id: 'vt-farm-house', category: 'Veg Pizza', sub: 'Veg Treat', name: 'Farm House', desc: 'Onion, capsicum, tomato & mushroom.', sizes: { Small: 220, Medium: 370, Large: 550 }, img: imgPool.pizza2, icon: '🍕' },
+        { id: 'vt-spicy-wonder', category: 'Veg Pizza', sub: 'Veg Treat', name: 'Spicy Wonder', desc: 'Capsicum, red paprika & jalapeno.', sizes: { Small: 220, Medium: 370, Large: 550 }, img: imgPool.pizza6, icon: '🌶️' },
+        { id: 'vt-achari', category: 'Veg Pizza', sub: 'Veg Treat', name: 'Achari Pizza', desc: 'Tangy achari flavour with onion & paneer.', sizes: { Small: 220, Medium: 370, Large: 550 }, img: imgPool.pizza3, icon: '🍕' },
+        { id: 'vt-five-peppers', category: 'Veg Pizza', sub: 'Veg Treat', name: 'Five Peppers', desc: 'Capsicum, jalapeno, paprika & black olives.', sizes: { Small: 220, Medium: 370, Large: 550 }, img: imgPool.pizza5, icon: '🫑' },
+
+        // Veg Pizza — Veg Special
+        { id: 'vs-spicy-paneer', category: 'Veg Pizza', sub: 'Veg Special', name: 'Spicy Paneer', desc: 'Tandoori spiced paneer, onion & capsicum.', sizes: { Small: 250, Medium: 400, Large: 550 }, img: imgPool.pizza2, icon: '🍕' },
+        { id: 'vs-deluxe-veggie', category: 'Veg Pizza', sub: 'Veg Special', name: 'Deluxe Veggie', desc: 'Loaded veggies, mushroom, corn & paneer.', sizes: { Small: 250, Medium: 400, Large: 550 }, img: imgPool.pizza5, icon: '🍕' },
+        { id: 'vs-extravaganza', category: 'Veg Pizza', sub: 'Veg Special', name: 'Veg Extravaganza', desc: 'All exotic veg toppings & extra cheese.', sizes: { Small: 250, Medium: 400, Large: 550 }, img: imgPool.pizza6, icon: '👑' },
+        { id: 'vs-tandoori-paneer', category: 'Veg Pizza', sub: 'Veg Special', name: 'Tandoori Paneer', desc: 'Smoky tandoori marinated paneer & veggies.', sizes: { Small: 250, Medium: 400, Large: 550 }, img: imgPool.pizza3, icon: '🔥' },
+
+        // Veg Pizza — Veg Feast Pizza
+        { id: 'vf-chef-special', category: 'Veg Pizza', sub: 'Veg Feast Pizza', name: "Chef's Special", desc: 'Signature loaded pizza with secret spices.', sizes: { Small: 270, Medium: 450, Large: 650 }, img: imgPool.pizza2, icon: '👨‍🍳' },
+        { id: 'vf-makhni-paneer', category: 'Veg Pizza', sub: 'Veg Feast Pizza', name: 'Makhni Paneer', desc: 'Rich creamy makhni sauce with soft paneer.', sizes: { Small: 270, Medium: 450, Large: 650 }, img: imgPool.pizza3, icon: '🍕' },
+        { id: 'vf-peri-peri', category: 'Veg Pizza', sub: 'Veg Feast Pizza', name: 'Peri Peri Feast', desc: 'Fiery peri peri spices with exotic veggies.', sizes: { Small: 270, Medium: 450, Large: 650 }, img: imgPool.pizza4, icon: '🌶️' },
+
+        // Veg Pizza — Veg Blast Pizza
+        { id: 'vb-blast', category: 'Veg Pizza', sub: 'Veg Blast Pizza', name: 'Veg Blast Pizza', desc: 'All veg toppings with extra cheese blast!', sizes: { Small: 300, Medium: 520, Large: 700 }, img: imgPool.pizza1, icon: '💥' },
+
+        // Pizza Teaser
+        { id: 'pt-s-onion', category: 'Pizza Teaser', sub: 'Single Topping', name: 'Onion', desc: 'Crispy base topped with fresh onions & cheese.', price: 60, img: imgPool.pizza2, icon: '🍕' },
+        { id: 'pt-s-tomato', category: 'Pizza Teaser', sub: 'Single Topping', name: 'Tomato', desc: 'Juicy tomato topping with melted cheese.', price: 60, img: imgPool.pizza4, icon: '🍅' },
+        { id: 'pt-s-capsicum', category: 'Pizza Teaser', sub: 'Single Topping', name: 'Capsicum', desc: 'Fresh green capsicum & cheese.', price: 65, img: imgPool.pizza5, icon: '🫑' },
+        { id: 'pt-s-corn', category: 'Pizza Teaser', sub: 'Single Topping', name: 'Corn', desc: 'Golden sweet corn & mozzarella cheese.', price: 65, img: imgPool.pizza3, icon: '🌽' },
+        { id: 'pt-s-paneer', category: 'Pizza Teaser', sub: 'Single Topping', name: 'Paneer', desc: 'Soft spiced paneer cubes & cheese.', price: 100, img: imgPool.pizza1, icon: '🧀' },
+        { id: 'pt-d-onion-paneer', category: 'Pizza Teaser', sub: 'Double Topping', name: 'Onion & Paneer', desc: 'Double topping classic favourite.', price: 110, img: imgPool.pizza2, icon: '🍕' },
+        { id: 'pt-d-onion-capsicum', category: 'Pizza Teaser', sub: 'Double Topping', name: 'Onion & Capsicum', desc: 'Crunchy onion and capsicum duo.', price: 110, img: imgPool.pizza5, icon: '🍕' },
+        { id: 'pt-d-corn-paneer', category: 'Pizza Teaser', sub: 'Double Topping', name: 'Corn & Paneer', desc: 'Golden corn with soft paneer cubes.', price: 110, img: imgPool.pizza1, icon: '🧀' },
+
+        // Heart & Kulhad Pizza
+        { id: 'hk-heart', category: 'Heart & Kulhad Pizza', sub: 'Special', name: 'Heart Pizza', desc: 'Adorable heart-shaped cheesy pizza.', sizes: { Small: 200, Medium: 350 }, img: imgPool.pizza1, icon: '❤️' },
+        { id: 'hk-kulhad', category: 'Heart & Kulhad Pizza', sub: 'Special', name: 'Kulhad Pizza', desc: 'Oven-baked cheesy pizza served in clay kulhad.', price: 100, img: imgPool.pizza3, icon: '🏺' },
+
+        // Burger
+        { id: 'bg-pizza', category: 'Burger', name: 'Pizza Burger', desc: 'Pizza sauce, melted cheese & veggies.', price: 70, img: imgPool.burger1, icon: '🍔' },
+        { id: 'bg-potato', category: 'Burger', name: 'Potato Crispy Burger', desc: 'Crispy golden aloo patty & mayo.', price: 50, img: imgPool.burger2, icon: '🍔' },
+        { id: 'bg-chunky', category: 'Burger', name: 'Chunky Cheese Burger', desc: 'Loaded with creamy cheese slice & patty.', price: 80, img: imgPool.burger3, icon: '🧀' },
+        { id: 'bg-onion-cap', category: 'Burger', name: 'Onion Capsicum Burger', desc: 'Fresh onion, capsicum & signature sauce.', price: 60, img: imgPool.burger1, icon: '🍔' },
+        { id: 'bg-tandoori', category: 'Burger', name: 'Smoky Tandoori Burger', desc: 'Smoky tandoori mayo with crisp patty.', price: 90, img: imgPool.burger2, icon: '🔥' },
+        { id: 'bg-achari', category: 'Burger', name: 'Achari Paneer Burger', desc: 'Tangy achari spiced paneer patty.', price: 100, img: imgPool.burger3, icon: '🍔' },
+        { id: 'bg-maharaja', category: 'Burger', name: 'Maharaja Double Decker Burger', desc: 'Double patty, double cheese & loaded veggies.', price: 130, img: imgPool.burger1, icon: '👑' },
+
+        // Sandwich
+        { id: 'sw-club', category: 'Sandwich', name: 'Veg Club', desc: 'Triple-layer grilled veg sandwich.', price: 80, img: imgPool.sandwich, icon: '🥪' },
+        { id: 'sw-corn', category: 'Sandwich', name: 'Cheese & Corn', desc: 'Creamy golden corn & melted cheese.', price: 90, img: imgPool.sandwich, icon: '🥪' },
+        { id: 'sw-tandoori', category: 'Sandwich', name: 'Tandoori Paneer', desc: 'Spiced tandoori paneer grilled to perfection.', price: 100, img: imgPool.sandwich, icon: '🥪' },
+        { id: 'sw-pops', category: 'Sandwich', name: 'Spl. Pops Sandwich', desc: 'House special loaded cheesy sandwich.', price: 110, img: imgPool.sandwich, icon: '⭐' },
+
+        // Shakes
+        { id: 'sh-strawberry', category: 'Shakes', name: 'Strawberry Shake', desc: 'Sweet, chilled creamy strawberry shake.', price: 90, img: imgPool.shakeStraw, icon: '🍓' },
+        { id: 'sh-butterscotch', category: 'Shakes', name: 'Butter Scotch Shake', desc: 'Rich caramelised butterscotch flavour.', price: 90, img: imgPool.shakeChoc, icon: '🥤' },
+        { id: 'sh-chocolate', category: 'Shakes', name: 'Chocolate Shake', desc: 'Thick & velvety chocolate milkshake.', price: 100, img: imgPool.shakeChoc, icon: '🍫' },
+        { id: 'sh-coldcoffee', category: 'Shakes', name: 'Cold Coffee', desc: 'Chilled frothy brewed cold coffee.', price: 100, img: imgPool.coffee, icon: '☕' },
+        { id: 'sh-kitkat', category: 'Shakes', name: 'Kitkat Shake', desc: 'Blended crunchy Kitkat & chocolate cream.', price: 110, img: imgPool.shakeChoc, icon: '🍫' },
+        { id: 'sh-oreo', category: 'Shakes', name: 'Oreo Shake', desc: 'Crushed Oreo cookies with thick ice cream.', price: 110, img: imgPool.shakeChoc, icon: '🍪' },
+
+        // Combo
+        { id: 'cb-1', category: 'Combo', name: 'Combo-1', desc: 'Double Toppings Pizza + Cheese Burger + Cold Drink.', price: 220, img: imgPool.combo, icon: '🎁' },
+        { id: 'cb-2', category: 'Combo', name: 'Combo-2', desc: '2 Double Toppings Pizza + 2 Cheese Burger + Cold Drink.', price: 400, img: imgPool.combo, icon: '🎁' },
+        { id: 'cb-veg-special', category: 'Combo', name: 'Veg Special', desc: '1 Medium Pizza + 1 Garlic Bread + Cheese Dip + White Sauce Pasta + Choco Lava Cake.', price: 600, img: imgPool.combo, icon: '⭐' },
+        { id: 'cb-party', category: 'Combo', name: 'Party Combo', desc: '2 Medium Pizza + 1 Garlic Bread + Cheese Dip + 2 Cheese Burger + 1 White Sauce Pasta + 1 Choco Lava Cake + Cold Drink 1 Ltr.', price: 1000, img: imgPool.combo, icon: '🎉' },
+
+        // Side Order
+        { id: 'sd-zingy', category: 'Side Order', name: 'Zingy Parcel (4 Pcs)', desc: 'Freshly baked spicy paneer stuffed parcels.', price: 100, img: imgPool.bread, icon: '🥟' },
+        { id: 'sd-calzone', category: 'Side Order', name: 'Veg Calzone Pocket', desc: 'Folded pizza pocket loaded with cheese & veggies.', price: 120, img: imgPool.bread, icon: '🥙' },
+        { id: 'sd-dip', category: 'Side Order', name: 'Cheese Dip / Jalapeno Dip', desc: 'Creamy dip to pair with your snacks.', price: 30, img: imgPool.fries, icon: '🥣' },
+
+        // Pasta
+        { id: 'ps-red', category: 'Pasta', name: 'Veg Red Pasta', desc: 'Tangy Arrabbiata red sauce pasta.', price: 120, img: imgPool.pastaRed, icon: '🍝' },
+        { id: 'ps-white', category: 'Pasta', name: 'Veg White Pasta', desc: 'Creamy Alfredo white sauce pasta.', price: 130, img: imgPool.pastaWhite, icon: '🍝' },
+        { id: 'ps-mix', category: 'Pasta', name: 'Mix Sauce Pasta', desc: 'Best of both red & white creamy sauces.', price: 150, img: imgPool.pastaRed, icon: '🍝' },
+        { id: 'ps-makhni', category: 'Pasta', name: 'Makhni Sauce Pasta', desc: 'Indian style rich buttery makhni pasta.', price: 150, img: imgPool.pastaRed, icon: '🍝' },
+        { id: 'ps-tandoori', category: 'Pasta', name: 'Tandoori Pasta', desc: 'Smoky tandoori spiced creamy pasta.', price: 170, img: imgPool.pastaWhite, icon: '🔥' },
+
+        // Wraps
+        { id: 'wr-achari', category: 'Wraps', name: 'Achari Paneer Wrap', desc: 'Tangy achari paneer rolled in soft tortilla.', price: 130, img: imgPool.wrap, icon: '🌯' },
+        { id: 'wr-makhni', category: 'Wraps', name: 'Makhni Paneer Wrap', desc: 'Creamy makhni paneer & fresh veggies wrap.', price: 130, img: imgPool.wrap, icon: '🌯' },
+        { id: 'wr-tandoori', category: 'Wraps', name: 'Tandoori Paneer Wrap', desc: 'Smoky tandoori paneer tikka wrap.', price: 130, img: imgPool.wrap, icon: '🌯' },
+        { id: 'wr-mixveg', category: 'Wraps', name: 'Mix Veg Wrap', desc: 'Crispy mixed veggies & creamy dressing.', price: 120, img: imgPool.wrap, icon: '🌯' },
+
+        // Fries
+        { id: 'fr-classic', category: 'Fries', name: 'French Fries', desc: 'Golden crispy salted french fries.', price: 60, img: imgPool.fries, icon: '🍟' },
+        { id: 'fr-peri', category: 'Fries', name: 'Peri Peri French Fries', desc: 'Spicy peri peri seasoned crispy fries.', price: 80, img: imgPool.fries, icon: '🌶️' },
+        { id: 'fr-loaded', category: 'Fries', name: 'Loaded French Fries', desc: 'Topped with liquid cheese & sauces.', price: 100, img: imgPool.fries, icon: '🧀' },
+
+        // Breads
+        { id: 'br-garlic-dip', category: 'Breads', name: 'Garlic Bread with Cheese Dip', desc: 'Baked buttery garlic breadsticks + dip.', price: 110, img: imgPool.bread, icon: '🥖' },
+        { id: 'br-stuffed', category: 'Breads', name: 'Stuffed Garlic Bread', desc: 'Stuffed with corn, jalapeno & melted cheese.', price: 130, img: imgPool.bread, icon: '🥖' },
+        { id: 'br-cheese', category: 'Breads', name: 'Cheese Garlic Bread', desc: 'Loaded with extra mozzarella on top.', price: 150, img: imgPool.bread, icon: '🧀' },
+
+        // Desserts
+        { id: 'ds-lava', category: 'Desserts', name: 'Choco Lava Cake', desc: 'Warm cake with molten chocolate center.', price: 90, img: imgPool.lava, icon: '🍰' }
+      ];
+
+      const categories = [
+        'All', 'Veg Pizza', 'Pizza Teaser', 'Heart & Kulhad Pizza',
+        'Burger', 'Sandwich', 'Shakes', 'Combo',
+        'Side Order', 'Pasta', 'Wraps', 'Fries', 'Breads', 'Desserts'
+      ];
+
+      let activeCategory = 'All';
+      let searchQuery = '';
+      let orderType = 'Delivery';
+      const selectedSizes = {};
+      const cart = {};
+      let toastTimer = null;
+
+      menuItems.forEach(item => {
+        if (item.sizes) {
+          selectedSizes[item.id] = Object.keys(item.sizes)[0];
+        }
+      });
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg, icon) {
+        const toast = document.getElementById('toast');
+        const toastIcon = document.getElementById('toastIcon');
+        const toastMsg = document.getElementById('toastMsg');
+        if (!toast || !toastIcon || !toastMsg) return;
+        toastIcon.textContent = icon || '✅';
+        toastMsg.textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2000);
+      }
+
+      function getCartKey(item) {
+        return item.sizes ? `${item.id}__${selectedSizes[item.id]}` : item.id;
+      }
+
+      function getItemPrice(item) {
+        return item.sizes ? item.sizes[selectedSizes[item.id]] : item.price;
+      }
+
+      function getCartStats() {
+        let count = 0;
+        let total = 0;
+        Object.values(cart).forEach(entry => {
+          count += entry.qty;
+          total += entry.price * entry.qty;
+        });
+        return { count, total };
+      }
+
+      function buildOrderReceipt() {
+        const { total } = getCartStats();
+        const nameEl = document.getElementById('customerName');
+        const addressEl = document.getElementById('customerAddress');
+        const notesEl = document.getElementById('customerNotes');
+        const name = nameEl ? nameEl.value.trim() : '';
+        const address = addressEl ? addressEl.value.trim() : '';
+        const notes = notesEl ? notesEl.value.trim() : '';
+
+        let receipt = `*🍕 New Order — Pops Pizza Purkaji*\n`;
+        receipt += `━━━━━━━━━━━━━━━━━━\n`;
+        receipt += `*Order Type:* ${orderType}\n`;
+        if (name) receipt += `*Name:* ${name}\n`;
+        if (orderType === 'Delivery' && address) {
+          receipt += `*Address:* ${address}\n`;
+        }
+        receipt += `━━━━━━━━━━━━━━━━━━\n`;
+        receipt += `*Items:*\n`;
+        Object.values(cart).forEach(entry => {
+          receipt += `• ${entry.name}${entry.size ? ' (' + entry.size + ')' : ''} × ${entry.qty} = ₹${entry.price * entry.qty}\n`;
+        });
+        receipt += `━━━━━━━━━━━━━━━━━━\n`;
+        receipt += `*Total Amount: ₹${total}*\n`;
+        if (notes) {
+          receipt += `*Notes:* ${notes}\n`;
+        }
+        receipt += `\nPlease confirm my order. Thank you!`;
+        return receipt;
+      }
+
+      function updateWhatsAppLinks() {
+        const { count } = getCartStats();
+        const href = count === 0
+          ? 'https://wa.me/917982432352?text=Hi%20Pops%20Pizza%20Purkaji%2C%20I%20want%20to%20place%20an%20order.'
+          : `https://wa.me/917982432352?text=${encodeURIComponent(buildOrderReceipt())}`;
+
+        const barLink = document.getElementById('waBarLink');
+        const modalLink = document.getElementById('waCheckoutLink');
+        if (barLink) barLink.setAttribute('href', href);
+        if (modalLink) modalLink.setAttribute('href', href);
+      }
+
+      function updateCartUI() {
+        const { count, total } = getCartStats();
+        const countEl = document.getElementById('cartCountText');
+        const totalEl = document.getElementById('cartTotalText');
+        const modalTotalEl = document.getElementById('modalTotal');
+        if (countEl) countEl.textContent = `${count} ${count === 1 ? 'item' : 'items'} added`;
+        if (totalEl) totalEl.textContent = `₹${total}`;
+        if (modalTotalEl) modalTotalEl.textContent = `₹${total}`;
+        updateWhatsAppLinks();
+      }
+
+      function renderTabs() {
+        const tabsEl = document.getElementById('categoryTabs');
+        if (!tabsEl) return;
+        tabsEl.innerHTML = categories.map(cat => {
+          const active = cat === activeCategory;
+          return `
+            <button type="button" data-action="set-category" data-category="${escapeHtml(cat)}"
+              class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap border transition-all active:scale-95 ${
+                active
+                  ? 'bg-primary text-white border-primary shadow-sm'
+                  : 'bg-light text-gray-700 border-gray-200 hover:border-primary/50 hover:text-primary'
+              }">
+              ${escapeHtml(cat)}
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderMenu() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = menuItems.filter(item => {
+          const matchCat = activeCategory === 'All' || item.category === activeCategory;
+          const matchQ = !q ||
+            item.name.toLowerCase().includes(q) ||
+            item.desc.toLowerCase().includes(q) ||
+            item.category.toLowerCase().includes(q) ||
+            (item.sub && item.sub.toLowerCase().includes(q));
+          return matchCat && matchQ;
+        });
+
+        const headingEl = document.getElementById('menuHeading');
+        const countEl = document.getElementById('itemCount');
+        if (headingEl) headingEl.textContent = activeCategory === 'All' ? 'Full Menu' : activeCategory;
+        if (countEl) countEl.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'dish' : 'dishes'}`;
+
+        const grid = document.getElementById('menuGrid');
+        const empty = document.getElementById('emptyState');
+        if (!grid || !empty) return;
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+
+        empty.classList.add('hidden');
+        grid.innerHTML = filtered.map(item => {
+          const price = getItemPrice(item);
+          const key = getCartKey(item);
+          const qty = cart[key] ? cart[key].qty : 0;
+          const badgeLabel = item.sub ? item.sub : item.category;
+
+          const sizeSelectorHtml = item.sizes ? `
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              ${Object.entries(item.sizes).map(([sizeName, sizePrice]) => {
+                const isSelected = selectedSizes[item.id] === sizeName;
+                return `
+                  <button type="button" data-action="select-size" data-id="${escapeHtml(item.id)}" data-size="${escapeHtml(sizeName)}"
+                    class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
+                      isSelected
+                        ? 'bg-primary text-white border-primary'
+                        : 'bg-light text-gray-700 border-gray-200 hover:border-primary/40'
+                    }">
+                    ${escapeHtml(sizeName)} ₹${sizePrice}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          ` : '';
+
+          return `
+            <article class="bg-white rounded-2xl border border-gray-200/80 shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col">
+              <div class="relative h-40 w-full bg-gradient-to-br from-amber-100 to-rose-100 overflow-hidden">
+                <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.name)}" loading="lazy"
+                     data-fallback-emoji="${escapeHtml(item.icon)}"
+                     class="menu-img w-full h-full object-cover transition-transform duration-300 hover:scale-105" />
+                <span class="absolute top-2.5 left-2.5 bg-white/95 backdrop-blur-sm text-dark text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm">
+                  ${escapeHtml(badgeLabel)}
+                </span>
+                <span class="absolute top-2.5 right-2.5 bg-white/95 p-1 rounded shadow-sm" title="Pure Veg">
+                  <span class="w-3.5 h-3.5 border-2 border-emerald-600 rounded-sm flex items-center justify-center">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                  </span>
+                </span>
+              </div>
+
+              <div class="p-4 flex flex-col flex-1 justify-between">
+                <div>
+                  <h3 class="text-base font-bold text-dark leading-snug">${escapeHtml(item.name)}</h3>
+                  <p class="text-xs text-gray-500 mt-1 leading-relaxed">${escapeHtml(item.desc)}</p>
+                  ${sizeSelectorHtml}
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
+                  <div>
+                    <span class="text-lg font-extrabold text-primary">₹${price}</span>
+                    ${item.sizes ? `<span class="text-[11px] text-gray-400 font-medium ml-1">(${escapeHtml(selectedSizes[item.id])})</span>` : ''}
+                  </div>
+
+                  ${qty === 0
+                    ? `<button type="button" data-action="add-item" data-id="${escapeHtml(item.id)}"
+                         class="bg-dark hover:bg-primary text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition active:scale-95">
+                         + Add
+                       </button>`
+                    : `<div class="inline-flex items-center bg-primary/10 border border-primary/25 rounded-xl overflow-hidden">
+                         <button type="button" data-action="dec-key" data-key="${escapeHtml(key)}" class="w-8 h-8 flex items-center justify-center text-primary font-extrabold hover:bg-primary hover:text-white transition">−</button>
+                         <span class="w-7 text-center text-sm font-bold text-dark">${qty}</span>
+                         <button type="button" data-action="inc-key" data-key="${escapeHtml(key)}" class="w-8 h-8 flex items-center justify-center text-primary font-extrabold hover:bg-primary hover:text-white transition">+</button>
+                       </div>`
+                  }
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Attach safe image error fallbacks
+        grid.querySelectorAll('img.menu-img').forEach(img => {
+          img.addEventListener('error', function () {
+            const parent = this.parentElement;
+            if (!parent) return;
+            const emoji = this.getAttribute('data-fallback-emoji') || '🍕';
+            this.style.display = 'none';
+            if (!parent.querySelector('.img-fallback')) {
+              const fb = document.createElement('div');
+              fb.className = 'img-fallback w-full h-full flex items-center justify-center text-5xl';
+              fb.textContent = emoji;
+              parent.prepend(fb);
+            }
+          }, { once: true });
+        });
+      }
+
+      function renderCartModalItems() {
+        const container = document.getElementById('cartItemsContainer');
+        const formSection = document.getElementById('orderFormSection');
+        if (!container || !formSection) return;
+
+        const entries = Object.entries(cart);
+        if (entries.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-8">
+              <div class="text-4xl mb-2">🛒</div>
+              <p class="font-bold text-dark">Your cart is empty</p>
+              <p class="text-xs text-gray-500 mt-1">Add delicious pizzas, burgers, or combos from the menu.</p>
+            </div>
+          `;
+          formSection.classList.add('hidden');
+          return;
+        }
+
+        formSection.classList.remove('hidden');
+        container.innerHTML = entries.map(([key, entry]) => `
+          <div class="flex items-center justify-between gap-3 bg-light p-3 rounded-2xl border border-gray-200/80">
+            <div class="min-w-0 flex-1">
+              <div class="font-bold text-sm text-dark truncate">${escapeHtml(entry.icon)} ${escapeHtml(entry.name)}</div>
+              <div class="text-xs text-gray-500">${entry.size ? escapeHtml(entry.size) + ' • ' : ''}₹${entry.price} each</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <div class="inline-flex items-center bg-white border border-gray-200 rounded-xl overflow-hidden">
+                <button type="button" data-action="dec-key" data-key="${escapeHtml(key)}" class="w-8 h-8 flex items-center justify-center text-primary font-extrabold hover:bg-primary/10 transition">−</button>
+                <span class="w-7 text-center text-sm font-bold text-dark">${entry.qty}</span>
+                <button type="button" data-action="inc-key" data-key="${escapeHtml(key)}" class="w-8 h-8 flex items-center justify-center text-primary font-extrabold hover:bg-primary/10 transition">+</button>
+              </div>
+              <div class="w-14 text-right font-extrabold text-sm text-dark">₹${entry.price * entry.qty}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function addItem(itemId) {
+        const item = menuItems.find(i => i.id === itemId);
+        if (!item) return;
+        const size = item.sizes ? selectedSizes[item.id] : null;
+        const key = getCartKey(item);
+        const price = getItemPrice(item);
+
+        if (!cart[key]) {
+          cart[key] = { itemId: item.id, name: item.name, size, price, qty: 0, icon: item.icon };
+        }
+        cart[key].qty += 1;
+        if (cart[key].qty === 1) {
+          showToast(`${item.name}${size ? ' (' + size + ')' : ''} added!`, item.icon);
+        }
+
+        renderMenu();
+        updateCartUI();
+        renderCartModalItems();
+      }
+
+      function updateCartKeyQty(key, delta) {
+        if (!cart[key]) return;
+        cart[key].qty += delta;
+        if (cart[key].qty <= 0) {
+          delete cart[key];
+        }
+        renderMenu();
+        updateCartUI();
+        renderCartModalItems();
+      }
+
+      function openCartModal() {
+        const modal = document.getElementById('cartModal');
+        if (!modal) return;
+        renderCartModalItems();
+        updateWhatsAppLinks();
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeCartModal() {
+        const modal = document.getElementById('cartModal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      function setOrderType(type) {
+        orderType = type;
+        const delBtn = document.getElementById('typeDelivery');
+        const pickBtn = document.getElementById('typePickup');
+        const addressField = document.getElementById('addressField');
+        if (!delBtn || !pickBtn || !addressField) return;
+
+        if (type === 'Delivery') {
+          delBtn.className = 'py-2.5 px-3 rounded-xl border-2 border-primary bg-primary/10 text-primary font-bold text-sm transition';
+          pickBtn.className = 'py-2.5 px-3 rounded-xl border-2 border-gray-200 bg-white text-gray-600 font-semibold text-sm transition';
+          addressField.classList.remove('hidden');
+        } else {
+          pickBtn.className = 'py-2.5 px-3 rounded-xl border-2 border-primary bg-primary/10 text-primary font-bold text-sm transition';
+          delBtn.className = 'py-2.5 px-3 rounded-xl border-2 border-gray-200 bg-white text-gray-600 font-semibold text-sm transition';
+          addressField.classList.add('hidden');
+        }
+        updateWhatsAppLinks();
+      }
+
+      function init() {
+        renderTabs();
+        renderMenu();
+        updateCartUI();
+
+        // Delegated click handler for tabs, menu cards, and cart modal
+        document.addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-action]');
+          if (!btn) return;
+          const action = btn.getAttribute('data-action');
+          if (action === 'set-category') {
+            activeCategory = btn.getAttribute('data-category') || 'All';
+            renderTabs();
+            renderMenu();
+          } else if (action === 'select-size') {
+            const id = btn.getAttribute('data-id');
+            const size = btn.getAttribute('data-size');
+            if (id && size) {
+              selectedSizes[id] = size;
+              renderMenu();
+            }
+          } else if (action === 'add-item') {
+            addItem(btn.getAttribute('data-id'));
+          } else if (action === 'inc-key') {
+            updateCartKeyQty(btn.getAttribute('data-key'), 1);
+          } else if (action === 'dec-key') {
+            updateCartKeyQty(btn.getAttribute('data-key'), -1);
+          }
+        });
+
+        // Search input listeners
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+
+        if (searchInput && clearSearchBtn) {
+          searchInput.addEventListener('input', function (e) {
+            searchQuery = e.target.value;
+            clearSearchBtn.classList.toggle('hidden', !searchQuery);
+            renderMenu();
+          });
+          clearSearchBtn.addEventListener('click', function () {
+            searchQuery = '';
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            renderMenu();
+          });
+        }
+
+        if (resetFiltersBtn) {
+          resetFiltersBtn.addEventListener('click', function () {
+            activeCategory = 'All';
+            searchQuery = '';
+            if (searchInput) searchInput.value = '';
+            if (clearSearchBtn) clearSearchBtn.classList.add('hidden');
+            renderTabs();
+            renderMenu();
+          });
+        }
+
+        // Cart modal controls
+        document.getElementById('openCartBtn')?.addEventListener('click', openCartModal);
+        document.getElementById('viewCartBtn')?.addEventListener('click', openCartModal);
+        document.getElementById('closeCartBtn')?.addEventListener('click', closeCartModal);
+        document.getElementById('cartBackdrop')?.addEventListener('click', closeCartModal);
+
+        // Order type toggle
+        document.getElementById('typeDelivery')?.addEventListener('click', () => setOrderType('Delivery'));
+        document.getElementById('typePickup')?.addEventListener('click', () => setOrderType('Pickup'));
+
+        // Live-update WhatsApp links as user types customer details
+        ['customerName', 'customerAddress', 'customerNotes'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener('input', updateWhatsAppLinks);
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
